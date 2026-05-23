@@ -29,7 +29,7 @@ def process_video(video_id):
         command = [
             "ffmpeg",
             "-i", input_path,
-            "-codec:V", "libx264",
+            "-codec:V", "copy",
             "-codec:a", "aac",
             "-hls_time", "3",
             "-hls_playlist_type", "vod",

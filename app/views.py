@@ -50,6 +50,13 @@ class FeedView(APIView):
 
 class VideoDetailView(APIView):
     def get(self, request, id):
-        video = Video.objects.get(id=id)
-        serializer = VideoSerializer(video)
-        return Response(serializer.data)
+        try:
+            print("it is inside the try block")
+            video = Video.objects.get(id=id)
+            serializer = VideoSerializer(video,context={'request':request})
+            return Response(serializer.data)
+        except Exception as e:
+            print(f"the error is {str(e)}")
+            return Response(
+                {f"the error is{str(e)}"}
+            )
